@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockora — AI-Powered IELTS Mock Exam Ecosystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--red:#dc2626;--red2:#ef4444;--red3:#ff6b6b;--crimson:#8b0000;
+--red-glow:rgba(220,38,38,0.25);--red-glow2:rgba(220,38,38,0.08);
+--bg:#030303;--bg2:#0a0a0a;--bg3:#0f0f0f;--bg4:#141414;
+--glass:rgba(255,255,255,0.03);--glass2:rgba(255,255,255,0.06);
+--border:rgba(255,255,255,0.07);--border2:rgba(220,38,38,0.2);
+--text:#f5f5f5;--text2:#a1a1aa;--text3:#71717a;
+--font-head:'Inter',sans-serif;--font-body:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px}
+
+/* CURSOR GLOW */
+#cursor-glow{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(220,38,38,0.06) 0%,transparent 70%);pointer-events:none;transform:translate(-50%,-50%);transition:opacity 0.3s;z-index:0;top:0;left:0}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 3rem;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(3,3,3,0.8);border-bottom:1px solid var(--border);transition:all 0.3s}
+.logo{position:relative;display:inline-block;font-family:var(--font-head);font-size:1.2rem;font-weight:700;color:#fff;text-decoration:none}
+.logo::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--red);border-radius:999px}
+.logo::before{content:'•';position:absolute;right:-18px;bottom:-2px;color:var(--red);font-size:1rem;line-height:1}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links li{position:relative}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s, text-shadow 0.2s, box-shadow 0.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:#fff;text-shadow:0 0 10px rgba(220,38,38,0.35);box-shadow:0 6px 18px rgba(220,38,38,0.18);border-radius:999px;padding:0.15rem 0.35rem}
+.mobile-menu a{position:relative}
+.mobile-menu a.active{color:#fff;text-shadow:0 0 10px rgba(220,38,38,0.35);box-shadow:inset 0 0 20px rgba(220,38,38,0.15);border-radius:999px}
+.nav-cta{background:var(--red);color:#fff;border:none;padding:0.55rem 1.4rem;border-radius:6px;font-family:var(--font-body);font-weight:600;font-size:0.88rem;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.nav-cta:hover{background:var(--red2);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:65px;left:0;right:0;background:rgba(5,5,5,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 2rem;z-index:999;flex-direction:column;gap:1.2rem}
+.mobile-menu a{color:var(--text2);text-decoration:none;font-size:1rem;font-weight:500;padding:0.5rem 0;border-bottom:1px solid var(--border)}
+.mobile-menu.open{display:flex}
+
+/* SECTION BASE */
+section{position:relative;z-index:1}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;overflow:hidden;position:relative}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(220,38,38,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(220,38,38,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 100%)}
+.hero-glow1{position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(220,38,38,0.12) 0%,transparent 70%);filter:blur(40px)}
+.hero-glow2{position:absolute;bottom:0;left:20%;width:400px;height:300px;background:radial-gradient(ellipse,rgba(139,0,0,0.1) 0%,transparent 70%);filter:blur(60px)}
+.hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.3);color:var(--red3);padding:0.4rem 1rem;border-radius:100px;font-size:0.82rem;font-weight:600;margin-bottom:2rem;letter-spacing:0.05em;text-transform:uppercase}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--red3);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero h1{font-family:var(--font-body);font-size:clamp(2rem,4.5vw,3.5rem);font-weight:700;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-0.03em;color:#fff}
+.hero h1 .highlight{color:var(--red2);font-weight:800}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:var(--text2);max-width:680px;margin:0 auto 2.5rem;line-height:1.75}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn-primary{background:var(--red);color:#fff;padding:0.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:all 0.25s;border:1px solid var(--red);display:inline-flex;align-items:center;gap:0.5rem}
+.btn-primary:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 0 30px rgba(220,38,38,0.4)}
+.btn-secondary{background:transparent;color:var(--text);padding:0.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:all 0.25s;border:1px solid var(--border2);display:inline-flex;align-items:center;gap:0.5rem}
+.btn-secondary:hover{background:rgba(220,38,38,0.08);border-color:var(--red);transform:translateY(-2px)}
+
+/* FLOATING STATS */
+.hero-stats{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+.stat-pill{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px);padding:0.6rem 1.2rem;border-radius:100px;font-size:0.85rem;color:var(--text2);display:flex;align-items:center;gap:0.5rem;transition:all 0.3s}
+.stat-pill:hover{border-color:var(--red);color:var(--text);background:rgba(220,38,38,0.05)}
+.stat-dot{width:8px;height:8px;border-radius:50%;background:var(--red3);animation:pulse 2s infinite}
+
+/* DASHBOARD MOCKUP */
+.hero-mockup{position:relative;max-width:1000px;margin:4rem auto 0;perspective:1200px}
+.mockup-frame{background:rgba(10,10,10,0.9);border:1px solid rgba(220,38,38,0.15);border-radius:16px;padding:0;overflow:hidden;transform:rotateX(8deg);transition:transform 0.5s;box-shadow:0 40px 80px rgba(0,0,0,0.8),0 0 60px rgba(220,38,38,0.05)}
+.mockup-frame:hover{transform:rotateX(4deg)}
+.mockup-bar{background:rgba(20,20,20,0.9);padding:0.75rem 1rem;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid var(--border)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot-r{background:#ff5f57}.dot-y{background:#febc2e}.dot-g{background:#28c840}
+.mockup-url{flex:1;background:rgba(255,255,255,0.04);border-radius:4px;padding:0.25rem 0.75rem;font-size:0.75rem;color:var(--text3);margin:0 1rem}
+.mockup-content{padding:1.5rem;display:grid;grid-template-columns:200px 1fr;gap:1rem;min-height:300px}
+.mockup-sidebar{display:flex;flex-direction:column;gap:0.5rem}
+.m-nav-item{padding:0.5rem 0.75rem;border-radius:6px;font-size:0.8rem;color:var(--text3);cursor:pointer;transition:all 0.2s}
+.m-nav-item.active{background:rgba(220,38,38,0.15);color:var(--red3)}
+.mockup-main{display:grid;grid-template-rows:auto 1fr;gap:1rem}
+.m-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
+.m-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:0.75rem;transition:all 0.3s}
+.m-card:hover{border-color:rgba(220,38,38,0.3);background:rgba(220,38,38,0.05)}
+.m-card-num{font-family:var(--font-head);font-size:1.3rem;font-weight:700;color:var(--text)}
+.m-card-label{font-size:0.7rem;color:var(--text3);margin-top:2px}
+.m-chart{background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;padding:1rem;position:relative;overflow:hidden}
+.m-chart-title{font-size:0.75rem;color:var(--text2);margin-bottom:0.75rem;font-weight:500}
+.chart-bars{display:flex;align-items:flex-end;gap:6px;height:80px}
+.bar{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--red2),var(--crimson));opacity:0.7;transition:all 0.3s}
+.bar:hover{opacity:1}
+.m-chart-glow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:80%;height:40px;background:radial-gradient(ellipse,rgba(220,38,38,0.15) 0%,transparent 70%)}
+
+/* SECTIONS COMMON */
+.section-pad{padding:6rem 2rem}
+.section-center{text-align:center;max-width:700px;margin:0 auto 4rem}
+.section-tag{display:inline-block;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.2);color:var(--red3);padding:0.35rem 0.9rem;border-radius:100px;font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem}
+.section-title{font-family:var(--font-body);font-size:clamp(1.8rem,4vw,3rem);font-weight:700;line-height:1.2;margin-bottom:1rem;letter-spacing:-0.02em}
+.section-sub{color:var(--text2);font-size:1.05rem;line-height:1.75}
+
+/* TRUST SECTION */
+.trust{background:var(--bg2)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto}
+.feat-card{background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:1.75rem;position:relative;overflow:hidden;transition:all 0.35s;cursor:default}
+.feat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(220,38,38,0.04) 0%,transparent 60%);opacity:0;transition:opacity 0.35s}
+.feat-card:hover{border-color:rgba(220,38,38,0.35);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.4),0 0 20px var(--red-glow)}
+.feat-card:hover::before{opacity:1}
+.feat-icon{width:44px;height:44px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:1.2rem}
+.feat-title{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:0.5rem}
+.feat-desc{font-size:0.88rem;color:var(--text2);line-height:1.6}
+
+/* HOW IT WORKS */
+.how{background:var(--bg)}
+.steps-wrap{max-width:1000px;margin:0 auto;position:relative}
+.steps-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(220,38,38,0.4),transparent);transform:translateX(-50%)}
+.step-row{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;gap:2rem;margin-bottom:3rem;animation:fadeUp 0.6s ease both}
+.step-row:nth-child(2){animation-delay:0.1s}
+.step-row:nth-child(3){animation-delay:0.2s}
+.step-row:nth-child(4){animation-delay:0.3s}
+.step-row:nth-child(5){animation-delay:0.4s}
+.step-row:nth-child(6){animation-delay:0.5s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.step-content{background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all 0.3s}
+.step-content:hover{border-color:rgba(220,38,38,0.3);box-shadow:0 0 20px var(--red-glow2)}
+.step-content.right{text-align:right}
+.step-num-wrap{display:flex;align-items:center;justify-content:center}
+.step-num{width:50px;height:50px;border-radius:50%;background:rgba(220,38,38,0.1);border:2px solid rgba(220,38,38,0.4);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;color:var(--red3);font-size:1.1rem;position:relative;z-index:1}
+.step-num::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(220,38,38,0.15)}
+.step-label{font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem}
+.step-title{font-family:var(--font-head);font-weight:700;font-size:1.05rem;margin-bottom:0.4rem}
+.step-desc{font-size:0.85rem;color:var(--text2)}
+
+/* PLATFORM FEATURES */
+.platform{background:var(--bg2)}
+.plat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;max-width:1200px;margin:0 auto}
+.plat-card{background:var(--glass);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:all 0.3s;position:relative;overflow:hidden}
+.plat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:0;transition:opacity 0.3s}
+.plat-card:hover{border-color:rgba(220,38,38,0.3);transform:translateY(-3px);box-shadow:0 15px 30px rgba(0,0,0,0.3)}
+.plat-card:hover::after{opacity:1}
+.plat-icon{font-size:1.5rem;margin-bottom:0.75rem;display:block}
+.plat-title{font-family:var(--font-head);font-weight:700;font-size:0.95rem;margin-bottom:0.4rem}
+.plat-desc{font-size:0.82rem;color:var(--text2)}
+
+/* AI SECTION */
+.ai-section{background:var(--bg);overflow:hidden}
+.ai-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.ai-visual{position:relative;height:400px}
+.neural-svg{width:100%;height:100%}
+.ai-list{list-style:none;display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.ai-list li{display:flex;align-items:center;gap:0.75rem;font-size:0.95rem;color:var(--text2)}
+.ai-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red3);flex-shrink:0}
+
+/* COMPARISON */
+.compare{background:var(--bg2)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:900px;margin:0 auto}
+.compare-col{border-radius:16px;padding:2rem;border:1px solid}
+.compare-col.without{border-color:rgba(255,255,255,0.08);background:rgba(255,255,255,0.02)}
+.compare-col.with{border-color:rgba(220,38,38,0.3);background:rgba(220,38,38,0.04);box-shadow:0 0 40px rgba(220,38,38,0.05)}
+.compare-head{font-family:var(--font-head);font-weight:800;font-size:1.1rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem}
+.compare-head .badge{padding:0.2rem 0.6rem;border-radius:4px;font-size:0.72rem;font-weight:700}
+.badge-bad{background:rgba(255,255,255,0.08);color:var(--text3)}
+.badge-good{background:rgba(220,38,38,0.15);color:var(--red3)}
+.compare-item{display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.9rem}
+.compare-item:last-child{border-bottom:none}
+.compare-item .icon-x{color:#ef4444;font-weight:700}
+.compare-item .icon-check{color:#22c55e;font-weight:700}
+
+/* STATS */
+.stats-section{background:var(--bg);padding:5rem 2rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
+.stat-card{text-align:center;padding:2rem 1rem;background:var(--glass);border:1px solid var(--border);border-radius:12px;transition:all 0.3s}
+.stat-card:hover{border-color:rgba(220,38,38,0.3);box-shadow:0 0 25px var(--red-glow2)}
+.stat-num{font-family:var(--font-head);font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,#fff,var(--red3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block}
+.stat-label{font-size:0.85rem;color:var(--text3);margin-top:0.3rem}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--bg2)}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto}
+.test-card{background:var(--glass);border:1px solid var(--border);border-radius:12px;padding:1.75rem;transition:all 0.35s}
+.test-card:hover{border-color:rgba(220,38,38,0.25);transform:translateY(-3px);box-shadow:0 15px 30px rgba(0,0,0,0.3)}
+.test-stars{color:var(--red3);font-size:0.85rem;margin-bottom:1rem;letter-spacing:2px}
+.test-text{font-size:0.92rem;color:var(--text2);line-height:1.7;margin-bottom:1.25rem;font-style:italic}
+.test-author{display:flex;align-items:center;gap:0.75rem;border-top:1px solid var(--border);padding-top:1rem}
+.test-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--red2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:#fff;flex-shrink:0}
+.test-name{font-weight:600;font-size:0.9rem}
+.test-org{font-size:0.78rem;color:var(--text3)}
+
+/* TEAM */
+.team{background:var(--bg)}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;max-width:800px;margin:0 auto}
+.team-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:2.5rem;text-align:center;transition:all 0.35s;position:relative;overflow:hidden}
+.team-card::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:80%;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.team-card:hover{border-color:rgba(220,38,38,0.3);box-shadow:0 0 40px var(--red-glow);transform:translateY(-5px)}
+.team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--red2));margin:0 auto 1.25rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:1.4rem;font-weight:800;color:#fff;border:2px solid rgba(220,38,38,0.3)}
+.team-name{font-family:var(--font-head);font-size:1.15rem;font-weight:800;margin-bottom:0.3rem}
+.team-role{color:var(--red3);font-size:0.85rem;font-weight:600;margin-bottom:1rem}
+.team-desc{font-size:0.9rem;color:var(--text2);line-height:1.65}
+
+/* FAQ */
+.faq{background:var(--bg2)}
+.faq-wrap{max-width:750px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.faq-item{background:var(--glass);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color 0.3s}
+.faq-item.open{border-color:rgba(220,38,38,0.3)}
+.faq-q{padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;font-size:0.97rem;gap:1rem;transition:color 0.2s}
+.faq-q:hover{color:var(--red3)}
+.faq-arrow{flex-shrink:0;width:20px;height:20px;border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.3s;color:var(--text3);font-size:0.7rem}
+.faq-item.open .faq-arrow{background:rgba(220,38,38,0.1);border-color:var(--red);color:var(--red3);transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.faq-item.open .faq-a{max-height:300px}
+.faq-a-inner{padding:0 1.5rem 1.25rem;font-size:0.9rem;color:var(--text2);line-height:1.7;border-top:1px solid var(--border)}
+
+/* CONTACT */
+.contact{background:var(--bg);padding:6rem 2rem}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;background:var(--glass);border:1px solid var(--border);border-radius:10px;transition:all 0.3s}
+.contact-item:hover{border-color:rgba(220,38,38,0.3);background:rgba(220,38,38,0.04)}
+.contact-icon{width:40px;height:40px;border-radius:8px;background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.contact-label{font-size:0.78rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.2rem}
+.contact-val{font-weight:600;font-size:0.97rem;color:var(--text)}
+.contact-form-wrap{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:2.5rem;position:relative;overflow:hidden}
+.contact-form-wrap::before{content:'';position:absolute;top:-1px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(220,38,38,0.5),transparent)}
+.form-field{margin-bottom:1.25rem}
+.form-field label{display:block;font-size:0.82rem;color:var(--text2);margin-bottom:0.4rem;font-weight:500}
+.form-field input,.form-field select,.form-field textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:0.75rem 1rem;color:var(--text);font-family:var(--font-body);font-size:0.9rem;outline:none;transition:border-color 0.2s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:rgba(220,38,38,0.4)}
+.form-field textarea{resize:vertical;min-height:100px}
+.form-field select option{background:var(--bg)}
+.form-submit{width:100%;background:var(--red);color:#fff;border:none;padding:0.85rem;border-radius:8px;font-family:var(--font-body);font-weight:600;font-size:0.95rem;cursor:pointer;transition:all 0.25s}
+.form-submit:hover{background:var(--red2);box-shadow:0 0 20px rgba(220,38,38,0.3)}
+
+/* FINAL CTA */
+.final-cta{background:var(--bg2);padding:6rem 2rem;text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(220,38,38,0.1) 0%,transparent 70%);filter:blur(40px)}
+.cta-title{font-family:var(--font-head);font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.15;margin-bottom:1.25rem;position:relative;z-index:1}
+.cta-sub{font-size:1.1rem;color:var(--text2);margin-bottom:2.5rem;position:relative;z-index:1;max-width:600px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-tg{background:linear-gradient(135deg,#0088cc,#006699);color:#fff;padding:0.85rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:all 0.25s;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-tg:hover{transform:translateY(-2px);box-shadow:0 0 20px rgba(0,136,204,0.3)}
+
+/* FOOTER */
+footer{background:var(--bg3);border-top:1px solid var(--border);padding:3rem 2rem 1.5rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo{font-size:1.25rem;display:block;margin-bottom:0.75rem;font-weight:700}
+.footer-brand p{font-size:0.875rem;color:var(--text3);line-height:1.6;max-width:240px}
+.footer-col h4{font-family:var(--font-head);font-weight:700;font-size:0.9rem;margin-bottom:1rem;color:var(--text)}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.footer-col ul li a{color:var(--text3);text-decoration:none;font-size:0.875rem;transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--red3)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap;gap:1rem}
+.footer-copy{font-size:0.82rem;color:var(--text3)}
+.footer-tg{background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.2);color:var(--red3);padding:0.4rem 1rem;border-radius:6px;text-decoration:none;font-size:0.82rem;font-weight:600;transition:all 0.2s}
+.footer-tg:hover{background:rgba(220,38,38,0.15)}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(220,38,38,0.2),transparent);margin:0 2rem}
+
+/* FLOAT ANIMATION */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float{animation:float 4s ease-in-out infinite}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.ai-inner{grid-template-columns:1fr}
+.ai-visual{height:250px}
+.compare-grid{grid-template-columns:1fr}
+.contact-inner{grid-template-columns:1fr}
+.footer-top{grid-template-columns:1fr 1fr}
+.steps-line{display:none}
+.step-row{grid-template-columns:1fr;gap:1rem}
+.step-content.right{text-align:left}
+.step-num-wrap{display:none}
+.mockup-content{grid-template-columns:1fr}
+.mockup-sidebar{display:none}
+.m-cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+.nav-links,.nav-cta-desktop{display:none}
+.hamburger{display:flex}
+.footer-top{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+.m-cards{grid-template-columns:1fr}
+.compare-grid{grid-template-columns:1fr}
+}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--text);transition:opacity 0.4s ease,visibility 0.4s ease;}
+#preloader.preloader-hidden{opacity:0;visibility:hidden}
+.preloader-content{text-align:center}
+.preloader-logo{position:relative;font-family:var(--font-head);font-size:3rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:1.5rem}
+.preloader-logo::after{content:'';position:absolute;right:-18px;bottom:-0.5rem;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.preloader-bar{position:relative;width:260px;height:6px;margin:0 auto;overflow:hidden;background:rgba(255,255,255,0.08);border-radius:999px}
+.preloader-bar::before{content:'';position:absolute;inset:0;background:rgba(220,38,38,0.12)}
+.preloader-bar-fill{position:absolute;inset:0;transform-origin:center;transform:scaleX(0);background:var(--red);animation:preloader-fill 3.5s ease forwards}
+@keyframes preloader-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+
+<div id="preloader">
+  <div class="preloader-content">
+    <div class="preloader-logo">Mockora</div>
+    <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+  </div>
+</div>
+
+<div id="cursor-glow"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="logo">Mockora</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://t.me/mockorauz" class="nav-cta nav-cta-desktop" target="_blank">Request Demo →</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="toggleMenu()">Features</a>
+  <a href="#how" onclick="toggleMenu()">How It Works</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="https://t.me/mockorauz" target="_blank" style="color:var(--red3);border-color:rgba(220,38,38,0.2)">Request Demo →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-glow1"></div>
+    <div class="hero-glow2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span> AI-Powered IELTS Ecosystem</div>
+    <h1>Manage IELTS Mock Exams <span class="highlight">Professionally</span> with AI</h1>
+    <p class="hero-sub">Mockora lets institutions create secure IELTS mock exams, monitor student sessions live, and deliver instant AI-powered scoring and insights.</p>
+    <div class="hero-btns">
+      <a href="https://t.me/mockorauz" class="btn-primary" target="_blank">🚀 Request Demo</a>
+      <a href="https://t.me/mockorauz" class="btn-secondary" target="_blank">Contact Us →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-pill"><span class="stat-dot"></span> 10,000+ Mock Tests</div>
+      <div class="stat-pill"><span class="stat-dot"></span> AI Analytics</div>
+      <div class="stat-pill"><span class="stat-dot"></span> Real-Time Monitoring</div>
+      <div class="stat-pill"><span class="stat-dot"></span> Automated Band Scores</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRUST -->
+<section class="trust section-pad" id="features">
+  <div class="section-center">
+    <span class="section-tag">Why Organizations Choose Us</span>
+    <h2 class="section-title">Why Organizations Choose Mockora</h2>
+    <p class="section-sub">Trusted by education centers, universities, and IELTS institutions for secure exam delivery, live monitoring, and fast AI scoring.</p>
+  </div>
+  <div class="features-grid" style="max-width:1200px;margin:0 auto">
+    <div class="feat-card">
+      <div class="feat-icon">🤖</div>
+      <div class="feat-title">AI Analytics</div>
+      <p class="feat-desc">Analyze performance with AI and get fast band score predictions.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔒</div>
+      <div class="feat-title">Secure Exam Links</div>
+      <p class="feat-desc">Send encrypted, time-limited exam access to students.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📡</div>
+      <div class="feat-title">Live Monitoring</div>
+      <p class="feat-desc">Track each exam session in real time from one dashboard.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">Instant Results</div>
+      <p class="feat-desc">Deliver automatic IELTS scoring and clear result summaries.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="how section-pad" id="how">
+  <div class="section-center">
+    <span class="section-tag">Process</span>
+    <h2 class="section-title">How Mockora Works</h2>
+    <p class="section-sub">A fast six-step workflow for secure IELTS mock test creation, delivery, and AI evaluation.</p>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps-line"></div>
+    <div class="step-row">
+      <div class="step-content">
+        <div class="step-label">Step 01</div>
+        <div class="step-title">Organization Registers</div>
+        <p class="step-desc">Your institution onboards with a dedicated admin account and customized organizational profile.</p>
+      </div>
+      <div class="step-num-wrap"><div class="step-num">01</div></div>
+      <div></div>
+    </div>
+    <div class="step-row">
+      <div></div>
+      <div class="step-num-wrap"><div class="step-num">02</div></div>
+      <div class="step-content right">
+        <div class="step-label">Step 02</div>
+        <div class="step-title">Create IELTS Exam</div>
+        <p class="step-desc">Design complete mock exams with custom settings, timing, and module configurations via the intuitive dashboard.</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-content">
+        <div class="step-label">Step 03</div>
+        <div class="step-title">Add Questions</div>
+        <p class="step-desc">Add questions for Listening, Reading, Writing, and Speaking from a flexible exam bank.</p>
+      </div>
+      <div class="step-num-wrap"><div class="step-num">03</div></div>
+      <div></div>
+    </div>
+    <div class="step-row">
+      <div></div>
+      <div class="step-num-wrap"><div class="step-num">04</div></div>
+      <div class="step-content right">
+        <div class="step-label">Step 04</div>
+        <div class="step-title">Share Secure Link</div>
+        <p class="step-desc">Distribute encrypted exam access links to students instantly via email, SMS, or your LMS platform.</p>
+      </div>
+    </div>
+    <div class="step-row">
+      <div class="step-content">
+        <div class="step-label">Step 05</div>
+        <div class="step-title">AI Analyzes Performance</div>
+        <p class="step-desc">AI evaluates results instantly, calculates band scores, and highlights improvement areas.</p>
+      </div>
+      <div class="step-num-wrap"><div class="step-num">05</div></div>
+      <div></div>
+    </div>
+    <div class="step-row">
+      <div></div>
+      <div class="step-num-wrap"><div class="step-num">06</div></div>
+      <div class="step-content right">
+        <div class="step-label">Step 06</div>
+        <div class="step-title">Manage Student Results</div>
+        <p class="step-desc">Access comprehensive reports, export data, track progress over time, and provide personalized student feedback.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->  <div class="section-center">
+    <span class="section-tag">Enterprise Scale</span>
+    <h2 class="section-title">Built for Enterprise Performance</h2>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-num">99.9%</span><div class="stat-label">Platform Uptime</div></div>
+    <div class="stat-card"><span class="stat-num">AI</span><div class="stat-label">Powered Analytics Engine</div></div>
+    <div class="stat-card"><span class="stat-num">24/7</span><div class="stat-label">Platform Accessibility</div></div>
+    <div class="stat-card"><span class="stat-num">&lt;1s</span><div class="stat-label">Real-Time Results</div></div>
+    <div class="stat-card"><span class="stat-num">100%</span><div class="stat-label">Enterprise-Grade Security</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<section class="team section-pad" id="team">
+  <div class="section-center">
+    <span class="section-tag">The Builders</span>
+    <h2 class="section-title">Meet the Team</h2>
+    <p class="section-sub">The visionaries behind Mockora — building the future of IELTS assessment technology.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">BX</div>
+      <div class="team-name">Botiraliyev Xislatjon</div>
+      <div class="team-role">Founder & Full Stack Developer</div>
+      <p class="team-desc">Building innovative AI-powered educational ecosystems and modern digital learning platforms that transform how institutions deliver assessment at scale.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">AE</div>
+      <div class="team-name">Azatbekov Erkebulan</div>
+      <div class="team-role">Co-Founder</div>
+      <p class="team-desc">Focused on strategic growth, institutional partnerships, and product development to expand Mockora's impact across the education sector.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title" style="text-align:left">Let's Build the Future of IELTS Testing</h2>
+      <p class="section-sub" style="text-align:left">Transform your organization with a professional AI-powered IELTS mock exam ecosystem. Our team is ready to walk you through a personalized demo.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label">Phone</div><div class="contact-val">+998 93 047 41 01</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✈️</div>
+          <div><div class="contact-label">Telegram</div><div class="contact-val">@mockorauz</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><div class="contact-label">Location</div><div class="contact-val">Olmazor District, Tashkent, Uzbekistan</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3 style="font-family:var(--font-head);font-size:1.3rem;font-weight:800;margin-bottom:1.5rem">Request a Demo</h3>
+      <div class="form-field">
+        <label>Organization Name</label>
+        <input type="text" placeholder="Your institution name">
+      </div>
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name">
+      </div>
+      <div class="form-field">
+        <label>Contact (Phone or Telegram)</label>
+        <input type="text" placeholder="+998 XX XXX XX XX or @username">
+      </div>
+      <div class="form-field">
+        <label>Organization Type</label>
+        <select>
+          <option>IELTS Center</option>
+          <option>Language School</option>
+          <option>University</option>
+          <option>Private Education Center</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Tell us about your needs..."></textarea>
+      </div>
+      <button class="form-submit" onclick="window.open('https://t.me/mockorauz','_blank')">Send via Telegram →</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="cta-glow"></div>
+  <span class="section-tag">Get Started Today</span>
+  <h2 class="cta-title">Join the Future of<br><span style="background:linear-gradient(135deg,var(--red2),#ff8c8c);-webkit-background-clip:text;-webkit-text-fill-color:transparent">IELTS Assessment</span></h2>
+  <p class="cta-sub">Partner with Mockora and give your organization the competitive edge in professional IELTS exam management.</p>
+  <div class="cta-btns">
+    <a href="https://t.me/mockorauz" class="btn-tg" target="_blank">✈️ Contact via Telegram</a>
+    <a href="https://t.me/mockorauz" class="btn-primary" target="_blank">🚀 Request Demo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Mockora</span>
+        <p>The complete AI-powered IELTS mock exam ecosystem for modern educational organizations.</p>
+        <div style="margin-top:1.25rem">
+          <a href="https://t.me/mockorauz" class="footer-tg" target="_blank">✈️ @mockorauz</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://t.me/mockorauz" target="_blank">Contact</a></li>
+          <li><a href="https://t.me/mockorauz" target="_blank">Partnership</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+998930474101">+998 93 047 41 01</a></li>
+          <li><a href="https://t.me/mockorauz" target="_blank">Telegram</a></li>
+          <li><a href="#">Tashkent, Uzbekistan</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Mockora. All rights reserved. Built in Tashkent, Uzbekistan.</div>
+      <a href="https://t.me/mockorauz" class="footer-tg" target="_blank">Request Partnership →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Cursor glow
+const glow = document.getElementById('cursor-glow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Smooth scroll for nav links
+function toggleFaq(el) {
+  // FAQ section removed; function no longer needed.
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(3,3,3,0.95)';
+  } else {
+    nav.style.background = 'rgba(3,3,3,0.8)';
+  }
+});
+
+// Intersection Observer for animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.feat-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.35s, box-shadow 0.35s';
+  observer.observe(el);
+});
+
+const preloader = document.getElementById('preloader');
+const preloaderStart = performance.now();
+const hidePreloader = () => {
+  if (!preloader) return;
+  preloader.classList.add('preloader-hidden');
+  setTimeout(() => preloader.remove(), 500);
+};
+window.addEventListener('load', () => {
+  const minDelay = 3500;
+  const elapsed = performance.now() - preloaderStart;
+  const wait = Math.max(0, minDelay - elapsed);
+  setTimeout(hidePreloader, wait);
+});
+
+const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+const sections = document.querySelectorAll('section[id]');
+
+const updateActiveNav = () => {
+  let index = sections.length;
+  while (--index && window.scrollY + 120 < sections[index].offsetTop) {}
+  navLinks.forEach(link => link.classList.remove('active'));
+  const activeLink = document.querySelector(`.nav-links a[href='#${sections[index].id}'], .mobile-menu a[href='#${sections[index].id}']`);
+  if (activeLink) activeLink.classList.add('active');
+};
+
+window.addEventListener('scroll', updateActiveNav);
+window.addEventListener('load', updateActiveNav);
+navLinks.forEach(link => link.addEventListener('click', () => {
+  navLinks.forEach(item => item.classList.remove('active'));
+  link.classList.add('active');
+}));
+</script>
+</body>
+</html>
